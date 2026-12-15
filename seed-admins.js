@@ -8,10 +8,22 @@ require("dotenv").config();
 
 const User = require("./models/User");
 
-const ADMINS = [
-  { name: "Admin Principal",   email: "***SUPPRIMÉ***", password: "***SUPPRIMÉ***", city: "Yaoundé", phone: "***SUPPRIMÉ***", role: "admin" },
-  { name: "Admin Secondaire",  email: "***SUPPRIMÉ***", password: "***SUPPRIMÉ***", city: "Yaoundé", phone: "***SUPPRIMÉ***", role: "admin" },
-];
+// Identifiants lus dans .env (jamais dans le code) : voir .env.example
+const ADMINS = [1, 2]
+  .map((n) => ({
+    name: process.env[`ADMIN${n}_NAME`],
+    email: process.env[`ADMIN${n}_EMAIL`],
+    password: process.env[`ADMIN${n}_PASSWORD`],
+    city: process.env[`ADMIN${n}_CITY`] || "",
+    phone: process.env[`ADMIN${n}_PHONE`] || "",
+    role: "admin",
+  }))
+  .filter((a) => a.email && a.password);
+
+if (ADMINS.length === 0) {
+  console.error("❌ Aucun admin défini : renseigne ADMIN1_EMAIL / ADMIN1_PASSWORD dans .env");
+  process.exit(1);
+}
 
 async function seed() {
   try {

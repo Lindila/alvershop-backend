@@ -22,16 +22,14 @@
 ─────────────────────────────────────────────
 COMPTES ADMIN
 ─────────────────────────────────────────────
-Email    : ***SUPPRIMÉ***
-Password : ***SUPPRIMÉ***
-
-Email    : ***SUPPRIMÉ***
-Password : ***SUPPRIMÉ***
+Les comptes admin sont créés par seed-admins.js à partir des variables
+ADMIN1_* / ADMIN2_* du fichier .env (voir .env.example).
+Aucun identifiant ne doit figurer dans ce dépôt.
 
 ─────────────────────────────────────────────
-FICHIER .env (déjà configuré)
+FICHIER .env (à créer à partir de .env.example, jamais commité)
 ─────────────────────────────────────────────
-MONGO_URI  → lien MongoDB Atlas (déjà renseigné)
+MONGO_URI  → lien MongoDB Atlas (à renseigner)
 JWT_SECRET → clé secrète pour les tokens
 PORT       → port du serveur (5000 par défaut)
 CLIENT_URL → URL de ton frontend Netlify (à mettre à jour après déploiement)
